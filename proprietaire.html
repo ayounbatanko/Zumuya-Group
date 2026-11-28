@@ -1,6 +1,6 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1f33"><title>Espace propriétaire — ZUMUYA GROUP</title><link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="proprietaire.css?v=3"></head><body>
+<link rel="stylesheet" href="proprietaire.css?v=4"></head><body>
 <section id="login" class="loginwrap"><div class="logincard"><img src="logo.svg" alt="" width="54" height="54"><span class="eyebrow">ACCÈS STRICTEMENT RÉSERVÉ</span><h1>Espace propriétaire</h1><p>Connexion via Supabase Auth. Seuls les comptes inscrits dans la liste d’autorisation propriétaire peuvent ouvrir cet espace.</p>
 <form id="loginForm"><label>E-mail<input id="email" type="email" required autocomplete="username"></label><label>Mot de passe<input id="password" type="password" required autocomplete="current-password"></label><button type="submit" class="btn primary">Se connecter</button></form><p id="loginMsg" class="msg"></p><a class="back" href="index.html">← Retour au site</a></div></section>
 
@@ -15,7 +15,7 @@
 <section data-p="overview"><div id="stats" class="stats"></div><div class="card owner-insight"><div class="ch"><h2>Indicateurs de pilotage</h2><span>Vue synthétique</span></div><div id="ownerInsights" class="stats"></div></div>
 <div class="grid2"><div class="card"><div class="ch"><h2>Commandes — 7 derniers jours</h2><span id="ordTotal"></span></div><div id="chart"></div></div>
 <div class="card"><div class="ch"><h2>Répartition des services</h2><span>Pôles 01 · 02 · 03</span></div><div id="split"></div></div></div>
-<div class="card"><div class="ch"><h2>Demandes de partenariat à traiter</h2><a href="#partners">Tout voir →</a></div><div id="pendingList"></div></div></section>
+<div class="grid2"><div class="card"><div class="ch"><h2>Demandes de partenariat à traiter</h2><a href="#partners">Tout voir →</a></div><div id="pendingList"></div></div><div class="card"><div class="ch"><h2>🔔 Notifications importantes</h2><a href="#subscriptions">Voir les abonnements →</a></div><div id="ownerNotifications"><p class="muted">Aucune notification en attente.</p></div></div></div></section>
 
 <section data-p="services" hidden><div id="svcStats" class="stats"></div>
 <div class="card"><div class="ch"><h2>Restaurants et hôtels inscrits</h2><div class="tools"><input id="q" type="search" placeholder="Rechercher…"><select id="f"><option value="">Tous</option><option value="restaurant">Restaurants</option><option value="hotel">Hôtels</option></select></div></div><div class="tw"><table><thead><tr><th>Établissement</th><th>Type</th><th>Abonnement</th><th>Catalogue</th><th>Livraison / km</th><th>Position GPS</th><th>Commandes</th></tr></thead><tbody id="rests"></tbody></table></div></div></section>
@@ -34,5 +34,5 @@
 <section data-p="activity" hidden><div class="card"><div class="ch"><h2>Activité métier</h2><span>Derniers enregistrements</span></div><div class="tw"><table><thead><tr><th>Date</th><th>Organisation</th><th>Pôle</th><th>Type</th><th>Statut</th></tr></thead><tbody id="activity"></tbody></table></div></div></section>
 <p class="footnote">Ce tableau de bord n’active pas à lui seul un prestataire de paiement ni une présence commerciale dans un pays. Les actions sensibles sont contrôlées par les règles RLS et les fonctions serveur.</p>
 </main></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="proprietaire.js?v=3"></script><script src="zchat.js"></script><script src="account-shortcuts.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="proprietaire.js?v=4"></script><script src="zchat.js"></script><script src="account-shortcuts.js?v=3"></script>
 </body></html>
