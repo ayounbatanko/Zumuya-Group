@@ -11,6 +11,29 @@
 <link rel="stylesheet" href="zcart.css?v=3">
 <style>
 </style>
+<style>
+.account-social-posts{margin:18px 0 24px;padding:16px;background:#fff;border:1px solid #e2e9ef;border-radius:16px}
+.account-social-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.account-social-head>div>span{font-size:10px;font-weight:900;letter-spacing:.13em;color:#ad8135}
+.account-social-head h2{margin:5px 0;color:#102b45;font-size:20px}
+.account-social-head p{margin:0;color:#64748b;font-size:13px}
+.account-social-head>a{color:#087f8c;font-weight:800;text-decoration:none;font-size:13px}
+.account-social-card{padding:14px 0;border-top:1px solid #e8edf2}
+.account-social-author{display:flex;align-items:center;gap:10px}
+.account-social-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#e8f1f4;color:#102b45;font-weight:800}
+.account-social-avatar img{width:100%;height:100%;object-fit:cover}
+.account-social-author small{display:block;color:#718096;font-size:11px;margin-top:2px}
+.account-social-text{line-height:1.6;overflow-wrap:anywhere;white-space:normal}
+.account-social-media{display:grid;gap:8px;margin-top:10px}
+.account-social-media img{display:block;width:100%;max-height:460px;object-fit:contain;background:#101820;border-radius:10px}
+.account-social-media video{display:block;width:100%;max-height:520px;min-height:180px;background:#080d14;border-radius:10px}
+.account-social-empty{padding:16px;text-align:center;background:#f6f8fa;border-radius:10px;color:#64748b}
+.catalog-inline .pc-cats{display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.catalog-inline .pc-cats button{flex:0 0 auto;min-height:42px;padding:0 13px;border:1px solid #dbe3e9;border-radius:999px;background:#fff;color:#18344b;font-weight:750;white-space:nowrap}
+.catalog-inline .pc-cats button.on{background:#102b45;border-color:#102b45;color:#fff}
+.catalog-inline .pc-cats button i{font-style:normal;font-size:11px;opacity:.8;margin-left:3px}
+@media(max-width:600px){.account-social-posts{padding:12px}.account-social-head{flex-direction:column}.account-social-media img{max-height:380px}}
+</style>
 </head>
 <body>
 <header class="bar"><a class="brand" href="index.html"><img src="logo.svg" alt=""><span>ZUMUYA <b>GROUP</b></span></a><a class="back" href="index.html">← Retour au site</a></header>
@@ -166,6 +189,10 @@
     <div id="vOverview">
       <h2 class="dh2">🚀 Explorez et activez vos activités</h2>
       <div class="dgrid" id="dCards"></div>
+      <section class="account-social-posts" aria-labelledby="accountSocialTitle">
+        <div class="account-social-head"><div><span>ESPACE PERSONNEL · RÉSEAU SOCIAL</span><h2 id="accountSocialTitle">👤 Mes publications</h2><p>Retrouvez ici vos textes, photos et vidéos publiés sur ZUMAYA.</p></div><a href="reseau-social.html">Publier / gérer mes publications →</a></div>
+        <div id="accountSocialPosts" aria-live="polite"><p class="empty">Chargement de vos publications…</p></div>
+      </section>
       <p id="dashMsg" role="status" aria-live="polite"></p>
       <section class="catalog-inline" aria-labelledby="catalogInlineTitle"><h2 class="dh2" id="catalogInlineTitle">📚 Catalogues publics des partenaires</h2><p class="dwalletnote">Restaurants, hôtels, producteurs agricoles et boutiques partenaires : leurs contenus sont visibles directement depuis votre compte.</p><div id="pubCatalog" class="pc" aria-live="polite"><p class="empty">Chargement des catalogues publics…</p></div></section>
       <aside class="dhelp"><div class="face" aria-hidden="true">🎧</div><div><h3>Besoin d’aide ?</h3><p>Configurez uniquement les activités qui correspondent à vos besoins.</p><a class="dbtn" href="mailto:zumuyagroup@gmail.com?subject=Assistance%20ZUMAYA">❓ Assistance</a></div></aside>
@@ -208,6 +235,7 @@
 <script src="dashboard.js?v=12"></script>
 <script src="compte.js?v=17"></script>
 <script src="zchat.js"></script><script src="account-shortcuts.js?v=3"></script>
-<script src="catalogue.js?v=104"></script>
+<script src="catalogue.js?v=105"></script>
+<script src="account-social.js?v=1"></script>
 </body>
 </html>
