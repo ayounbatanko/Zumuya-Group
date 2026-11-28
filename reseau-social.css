@@ -64,3 +64,69 @@ button,.btn{background:#1877f2;border-radius:8px}
 .profile-editor{max-width:760px;margin:0 auto}
 @media(max-width:1100px){.layout{grid-template-columns:220px minmax(0,1fr)}.right-rail{display:none}}
 @media(max-width:700px){main{padding:12px 10px}.layout{grid-template-columns:1fr;gap:10px}.side{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.side .avatar{grid-column:1/-1}.side h3,.side .muted{grid-column:1/-1}.right-rail{display:none}.stories-list{gap:6px}.story-card{height:96px}.stories-title{align-items:flex-start;flex-direction:column;gap:2px}.intro{padding:18px}.compose-row .btn{flex:1}}
+
+
+/* ZUMAYA SOCIAL — expérience mobile compacte et médias immersifs */
+:root{
+ --z-blue:#1769d2;--z-deep:#123b56;--z-teal:#0e8f88;--z-gold:#e9b94f;
+ --z-bg:#f2f5f8;--z-ink:#172b3c;--z-line:#e1e8ee;
+}
+body{background:var(--z-bg);color:var(--z-ink)}
+.brand{color:var(--z-blue)}
+.brand b{color:var(--z-deep)}
+.intro{background:linear-gradient(115deg,#123b56 0%,#1769d2 72%,#0e8f88 100%);position:relative;overflow:hidden}
+.intro:after{content:"Z";position:absolute;right:26px;top:-34px;font-size:170px;font-weight:950;color:#ffffff12;pointer-events:none}
+.panel{border-radius:16px}
+.side{border-top:4px solid var(--z-teal)}
+.nav.active,.nav:hover{background:#e4f4f2;color:#087a75}
+.story-card{border-radius:14px;background:linear-gradient(145deg,#f7fbff,#eef6f5);border-color:#dce9ed}
+.story-card .story-plus{background:linear-gradient(135deg,var(--z-blue),var(--z-teal))}
+.feed-head h2{color:var(--z-deep)}
+.post-head b{color:#173c56}
+.post-actions button{background:#f0f5f7;color:#23465b}
+.post-actions button:hover{background:#e0f1ef;color:#087a75}
+#posts{min-width:0}
+#posts article{overflow:hidden}
+#posts .media-grid{display:flex;flex-direction:column;gap:10px;margin:14px -16px 0}
+#posts .media-grid img{display:block;width:100%;max-height:620px;object-fit:contain;background:#edf1f4;border-radius:0}
+#posts .media-grid video{display:block;width:100%;height:auto;max-height:78vh;min-height:220px;object-fit:contain;object-position:center;background:#07131d;border-radius:0}
+#posts .social-video-shell{width:100%;position:relative;background:#07131d;overflow:hidden}
+#posts .social-video-shell video{width:100%;height:auto;max-height:78vh;min-height:240px;aspect-ratio:auto;object-fit:contain;background:#07131d}
+#posts .social-video-tag{position:absolute;left:12px;top:12px;z-index:1;padding:6px 10px;border-radius:20px;background:#0e8f88e8;color:#fff;font-size:10px;font-weight:900;letter-spacing:.08em;pointer-events:none}
+#posts .media-grid:has(.social-video-shell){display:block}
+#posts .media-grid:has(.social-video-shell) .social-video-shell + img{margin-top:8px}
+#posts .post-text{font-size:16px}
+#posts .post-actions{margin-top:14px}
+@media(max-width:700px){
+ main{padding:9px 8px}
+ .intro{padding:13px 16px;margin-bottom:10px;border-radius:12px}
+ .intro h1{font-size:21px}.intro p{font-size:12px}
+ .layout{display:flex;flex-direction:column;gap:9px}
+ .side{position:static;width:100%;display:flex;align-items:center;gap:7px;padding:9px;overflow-x:auto;white-space:nowrap;border-top:0;border-left:4px solid var(--z-teal)}
+ .side .avatar{width:36px;height:36px;flex:0 0 36px;margin:0;font-size:16px}
+ .side h3{font-size:12px;flex:0 0 auto;margin:0;max-width:90px;white-space:normal;text-align:left}
+ .side #myEmail{display:none}
+ .side .nav{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:max-content;flex:0 0 auto;margin:0;padding:9px 11px;font-size:12px;border-radius:22px}
+ .feed{width:100%;min-width:0}
+ .stories{padding:10px;margin-bottom:9px}
+ .stories-title{flex-direction:row;align-items:center;margin-bottom:8px}
+ .stories-title b{font-size:14px}.stories-title .muted{font-size:11px}
+ .stories-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .story-card{height:70px;gap:4px;padding:6px}
+ .story-card>span{font-size:19px}.story-card b{font-size:10px}
+ .story-card .story-plus{width:27px;height:27px;font-size:20px}
+ .panel{padding:12px;border-radius:13px;margin-bottom:10px}
+ .composer h2{font-size:16px}
+ .feed-head{margin:12px 2px 8px}
+ .feed-head h2{font-size:17px}
+ #posts article{padding:12px}
+ #posts .media-grid{margin:12px -12px 0}
+ #posts .media-grid video,#posts .social-video-shell video{max-height:78vh;min-height:260px;width:100%;object-fit:contain}
+ #posts .post-actions{gap:5px}
+ #posts .post-actions button{padding:10px 6px;font-size:12px}
+ .right-rail{display:none}
+}
+@media(min-width:701px){
+ #posts .media-grid{display:flex;flex-direction:column}
+ #posts .social-video-shell video{max-height:760px}
+}
