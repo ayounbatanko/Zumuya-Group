@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let sb,session,countries=[],rests=[],orders=[],lastSubPending=null;
+let sb,session,countries=[],rests=[],orders=[],lastSubIds=null;
 const TITLES={overview:'Vue d’ensemble',services:'Services : restauration, hôtel, livraison',partners:'Partenaires',countries:'Déploiement par pays',orgs:'Organisations',payments:'Transactions',wallet:'Portefeuille & commissions',activity:'Activité métier',subscriptions:'Abonnements Pro'};
 const msg=s=>{$('#loginMsg').textContent=s};
 const fail=s=>{const e=$('#err');e.hidden=!s;e.textContent=s||''};
@@ -99,11 +99,11 @@ function renderServices(){
  $('#rests').innerHTML=list.map(r=>{const [l,c]=subLabel(r);return `<tr><td><b>${esc(r.name)}</b><br><small>${esc(r.phone||'')}</small></td><td>${isHotel(r)?'🏨 Hôtel':'🍽️ Restaurant'}</td><td><span class="badge ${c}">${l}</span></td><td>${(r.menu||[]).length} plat(s)</td><td>${+r.kmPrice>0?esc(r.kmPrice)+' '+esc(r.currency||'XOF')+'/km':'<span class="badge warn">non défini</span>'}</td><td>${r.lat!=null?'<span class="badge good">renseignée</span>':'<span class="badge bad">manquante</span>'}</td><td>${cntBy(r.id)}</td></tr>`}).join('')||'<tr><td colspan="7">Aucun établissement.</td></tr>'}
 function renderPartners(a){$('#partners').innerHTML=a.length?a.map(x=>`<div class="partner"><strong>${esc(x.organization_name)}</strong><small>${esc(x.country_code)} · ${esc(x.category)} · ${esc(x.city)} · ${esc(x.contact_email||'Sans e-mail')} · ${esc(x.contact_phone||'')} · <span class="badge ${x.status==='approved'?'good':x.status==='rejected'?'bad':'warn'}">${esc(x.status)}</span></small>${x.status==='pending'?`<div class="actions"><button data-partner="${x.id}" data-status="approved">Approuver</button><button class="reject" data-partner="${x.id}" data-status="rejected">Refuser</button></div>`:''}</div>`).join(''):'<div class="empty">Aucune demande de partenariat.</div>'}
 function renderSubscriptions(a){
- const pending=a.filter(x=>['pending','awaiting_payment','paid'].includes(x.status));
+ const pending=a.filter(x=>['pending','instructions_sent','payment_submitted','awaiting_payment','paid'].includes(x.status));
  const badge=$('#subBadge');if(badge){badge.hidden=!pending.length;badge.textContent=pending.length}
  $('#subscriptionRequests').innerHTML=a.length?a.map(x=>{
-  const org=x.rg_organizations||{},status=x.status==='approved'?'Activé':x.status==='rejected'?'Refusé':x.status==='paid'?'Paiement signalé':x.status==='awaiting_payment'?'En attente de paiement':'À traiter';
-  const can=['pending','awaiting_payment','paid'].includes(x.status);
+  const org=x.rg_organizations||{},status=x.status==='approved'?'Activé':x.status==='rejected'?'Refusé':(['paid','payment_submitted'].includes(x.status)?'Paiement signalé':(['instructions_sent','awaiting_payment'].includes(x.status)?'Instructions envoyées':'À traiter'));
+  const can=['pending','instructions_sent','payment_submitted','awaiting_payment','paid'].includes(x.status);
   return '<article class="partner"><strong>'+esc(org.public_name||org.legal_name||'Établissement')+' · '+(x.service_type==='hotel'?'Hôtel':'Restaurant')+'</strong><small>'+esc(org.contact_phone||'Téléphone non renseigné')+' · '+x.months+' mois · '+Number(x.amount_minor||0).toLocaleString('fr-FR')+' '+esc(x.currency_code||'XOF')+' · '+dt(x.created_at)+'</small><p>Statut : <b>'+status+'</b>'+(x.payment_reference?' · Référence : '+esc(x.payment_reference):'')+'</p>'+(can?'<div class="actions"><button data-sub="'+x.id+'" data-action="approve">Activer Pro</button><button class="reject" data-sub="'+x.id+'" data-action="reject">Refuser</button></div>':'')+(x.owner_note?'<small>Note : '+esc(x.owner_note)+'</small>':'')+'</article>'
  }).join(''):'<div class="empty">Aucune demande d’abonnement Pro pour le moment.</div>';
 }
