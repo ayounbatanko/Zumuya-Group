@@ -25,10 +25,10 @@ $('#commissionForm')?.addEventListener('submit',async e=>{
 async function start(){
  if(!window.ZUMAYA_CONFIG||!ZUMAYA_CONFIG.SUPABASE_URL||ZUMAYA_CONFIG.SUPABASE_URL.includes('VOTRE-PROJET'))throw Error('Configuration Supabase non renseignée.');
  sb=window.supabase.createClient(ZUMAYA_CONFIG.SUPABASE_URL,ZUMAYA_CONFIG.SUPABASE_ANON_KEY);
- const {data:{session:s}}=await sb.auth.getSession();if(s)await verify(s)}
+ const {data:{session:s}}=await sb.auth.getSession();if(s&&sessionStorage.getItem('zumuya_explicit_session')==='1')await verify(s);else if(s)await sb.auth.signOut({scope:'local'})}
 async function verify(s){session=s;
  const {data,error}=await sb.rpc('rg_is_platform_owner');if(error)throw error;
- if(data!==true){await sb.auth.signOut();session=null;throw Error('Ce compte ne figure pas dans la liste d’autorisation du propriétaire.')}
+ if(data!==true){await sb.auth.signOut();sessionStorage.removeItem('zumuya_explicit_session');sessionStorage.removeItem('zumuya_last_activity');session=null;throw Error('Ce compte ne figure pas dans la liste d’autorisation du propriétaire.')}
  $('#login').hidden=true;$('#shell').hidden=false;$('#who').textContent=s.user.email;show();await refresh()}
 
 /* ---------- Chargement des données ---------- */
@@ -115,8 +115,8 @@ function renderActivity(a,names){$('#activity').innerHTML=a.map(x=>`<tr><td>${dt
 
 /* ---------- Actions ---------- */
 const run=async f=>{try{await f()}catch(e){fail(e.message||'Action impossible')}};
-$('#loginForm').onsubmit=e=>{e.preventDefault();run(async()=>{try{msg('Connexion…');const {data,error}=await sb.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#password').value});if(error)throw error;await verify(data.session);msg('')}catch(x){msg(x.message||'Connexion impossible')}})};
-$('#logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
+$('#loginForm').onsubmit=e=>{e.preventDefault();run(async()=>{try{msg('Connexion…');const {data,error}=await sb.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#password').value});if(error)throw error;sessionStorage.setItem('zumuya_explicit_session','1');sessionStorage.setItem('zumuya_last_activity',String(Date.now()));await verify(data.session);msg('')}catch(x){msg(x.message||'Connexion impossible')}})};
+$('#logout').onclick=async()=>{sessionStorage.removeItem('zumuya_explicit_session');sessionStorage.removeItem('zumuya_last_activity');await sb.auth.signOut();location.reload()};
 $('#logout2').onclick=$('#logout').onclick;
 $('#refresh').onclick=()=>run(refresh);
 $('#q').oninput=renderServices;$('#f').onchange=renderServices;
