@@ -43,3 +43,15 @@ input,select{border:1px solid var(--line);border-radius:10px;padding:11px 12px;f
 @media(max-width:900px){.mob{display:inline-block}.shell{display:block}.side{position:sticky;height:auto;z-index:30;padding:10px 12px;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap;overflow:visible}.side .brand span{display:none}.side nav{flex-direction:row;flex-wrap:wrap}.side nav a{white-space:nowrap;padding:9px 11px}.sidefoot{display:none}.grid2{grid-template-columns:1fr}.top h1{font-size:24px}}
 
 .owner-insight{margin:14px 0 20px}.owner-insight .stats{margin-top:12px}.owner-insight .stat{min-width:140px}
+
+/* Navigation propriétaire : rubriques hiérarchisées, compacte et utilisable au doigt. */
+.side nav .nav-group{display:block;padding:13px 11px 4px;color:#86a3b7;font-size:10px;font-weight:900;letter-spacing:.13em}
+@media(max-width:900px){
+ .side{align-items:stretch!important;gap:8px!important}
+ .side nav{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;width:100%;gap:7px!important;padding:2px 0 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ .side nav .nav-group{display:none}
+ .side nav a{flex:0 0 auto;white-space:nowrap;padding:10px 13px!important;border:1px solid #ffffff20;border-radius:999px}
+ .side nav a.on{box-shadow:none;border-color:var(--teal)}
+ .side .brand{flex:1}
+}
+#subNotice:not([hidden]){display:block;margin:12px 0;padding:12px 14px;border-radius:12px;background:#fff6df;border:1px solid #f0d99d;color:#654b12;font-weight:750}
