@@ -16,3 +16,51 @@
 .member-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:9px}
 .member-avatar-fallback{display:inline-grid;place-items:center;background:#eaf1f7;color:var(--navy);font-weight:800}
 @media(max-width:520px){.profile-photo-fields{grid-template-columns:1fr}.cover-preview{height:135px}}
+
+/* Refonte du réseau social : expérience communautaire inspirée des grands réseaux */
+:root{--navy:#1877f2;--gold:#e9b94f;--line:#e4e6eb;--muted:#65676b}
+body{background:#f0f2f5;color:#1c1e21;font-family:Arial,system-ui,sans-serif}
+header{height:62px;padding:0 max(3vw,16px);box-shadow:0 1px 4px #00000012;background:#fff}
+.brand{font-size:21px;color:#1877f2;letter-spacing:-.04em}.brand b{color:#24364b}
+nav a{color:#4b4f56}
+main{max-width:1440px;padding:18px 20px}
+.intro{padding:18px 24px;margin-bottom:16px;border-radius:14px;background:linear-gradient(110deg,#155fc0,#3184ed)}
+.intro h1{font-size:clamp(22px,3vw,30px);margin:5px 0}.intro p{font-size:14px}
+.layout{grid-template-columns:245px minmax(360px,680px) 270px;gap:20px;align-items:start}
+.panel{border:0;border-radius:12px;box-shadow:0 1px 2px #00000018;padding:16px}
+.side,.right-rail{position:sticky;top:78px}
+.side{text-align:left;padding:16px 12px}
+.side .avatar{margin:0 auto 10px;width:58px;height:58px}
+.side h3,.side #myEmail{text-align:center}
+.nav{background:transparent;color:#30343b;border-radius:9px;padding:12px 13px;font-size:14px}
+.nav:hover,.nav.active{background:#e7f3ff;color:#0866ff}
+.feed{min-width:0}
+.composer h2,.feed-head h2{font-size:18px}
+.composer textarea{border:0;background:#f0f2f5;border-radius:22px;padding:14px 17px;min-height:58px}
+.product-link-fields{background:#f7f8fa;border-color:#e4e6eb}
+button,.btn{background:#1877f2;border-radius:8px}
+.upload{border-color:#e4e6eb;background:#f7f8fa}
+.feed-head{margin:18px 2px 12px}
+.feed-head button{border-radius:8px}
+.post-head{gap:12px}.post-avatar{width:44px;height:44px;flex-basis:44px}
+.post-text{font-size:15px;line-height:1.55}
+.post-actions{border-top:1px solid #e4e6eb}
+.post-actions button{background:#f0f2f5;color:#4b4f56;border-radius:8px}
+.comments{background:#f7f8fa;border-radius:10px;padding:8px 12px}
+.comment-form input{border-radius:20px}
+.stories{padding:13px;margin-bottom:14px}
+.stories-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 10px}
+.stories-title b{font-size:16px}.stories-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.story-card{height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border:1px solid #e4e6eb;background:#f7f8fa;color:#263445;border-radius:10px}
+.story-card>span{font-size:25px}.story-card b{font-size:12px}
+.story-card .story-plus{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#1877f2;color:white;font-size:25px}
+.story-card:hover{background:#e7f3ff}
+.right-rail{display:grid;gap:0}
+.rail-card h3{font-size:15px;margin:0 0 8px}
+.rail-card p{line-height:1.5}
+.rail-links{display:grid;gap:4px;margin-top:10px}
+.rail-links .nav{text-align:left;padding:9px}
+#membersBox{grid-column:2}
+.profile-editor{max-width:760px;margin:0 auto}
+@media(max-width:1100px){.layout{grid-template-columns:220px minmax(0,1fr)}.right-rail{display:none}}
+@media(max-width:700px){main{padding:12px 10px}.layout{grid-template-columns:1fr;gap:10px}.side{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.side .avatar{grid-column:1/-1}.side h3,.side .muted{grid-column:1/-1}.right-rail{display:none}.stories-list{gap:6px}.story-card{height:96px}.stories-title{align-items:flex-start;flex-direction:column;gap:2px}.intro{padding:18px}.compose-row .btn{flex:1}}
