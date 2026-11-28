@@ -6,11 +6,18 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const MODS=[
  {code:'social',ico:'🌐',title:'Réseau social',desc:'Publications, photos, vidéos et communauté ZUMUYA',cats:[],orgs:[],page:'reseau-social.html',browse:'reseau-social.html',def:'Mon profil social',social:true},
  {code:'marketplace',ico:'🛍️',title:'Marketplace',desc:'Boutique, produits et commandes',cats:['marketplace'],orgs:['marketplace','commerce'],page:'boutique.html',browse:'marketplace.html',def:'Ma boutique'},
- {code:'restaurant',ico:'🍽️',title:'Restauration',desc:'Restaurant, menus et commandes',cats:['restaurant'],orgs:['restaurant'],page:'zrestaurant-restaurant.html?portal=restaurant#home',browse:'zrestaurant-client.html',def:'Mon restaurant'},
+ {code:'restauration',ico:'🍽️',title:'Restauration',desc:'Restaurant, menus et commandes',cats:['restaurant'],orgs:['restaurant'],page:'zrestaurant-restaurant.html?portal=restaurant#home',browse:'zrestaurant-client.html',def:'Mon restaurant'},
  {code:'agro',ico:'🌱',title:'Agro',desc:'Producteurs, fournisseurs et acheteurs',cats:['agro','agro_trader'],orgs:['agro','agro_trader'],page:'agro.html',browse:'agro.html',def:'Mon activité agricole'},
  {code:'hotel',ico:'🏨',title:'Hôtel',desc:'Chambres et service en chambre',cats:['hotel'],orgs:['hotel'],page:'zrestaurant-restaurant.html?portal=hotel#hotel',browse:'hotel.html',def:'Mon hôtel'},
- {code:'delivery',ico:'🚚',title:'Livraison',desc:'Courses et suivi',cats:['delivery'],orgs:['delivery','delivery_service','logistics'],page:'livraison-entreprise.html',browse:'livraison.html',def:'Mon service de livraison'},
+ {code:'livraison',ico:'🚚',title:'Livraison',desc:'Courses et suivi',cats:['delivery'],orgs:['delivery','delivery_service','logistics'],page:'livraison-entreprise.html',browse:'livraison.html',def:'Mon service de livraison'},
  {code:'prestations',ico:'🛠️',title:'Prestations',desc:'Services et rendez-vous',cats:[],orgs:['services'],page:'index.html#services',browse:'index.html#services',def:'Mes prestations',discover:true}
+,
+ {code:'transport',ico:'🚕',title:'Transport',desc:'Chauffeurs, trajets et mobilité',cats:[],orgs:['transport'],page:'index.html#services',browse:'index.html#services',def:'Transport',discover:true},
+ {code:'evenements',ico:'🎟️',title:'Événements',desc:'Billetterie, réservations et événements',cats:[],orgs:['evenements'],page:'index.html#services',browse:'index.html#services',def:'Mes événements',discover:true},
+ {code:'commerce',ico:'🏪',title:'Commerce',desc:'Gestion des boutiques et magasins',cats:[],orgs:['commerce'],page:'index.html#services',browse:'index.html#services',def:'Mon commerce',discover:true},
+ {code:'voyage',ico:'🧭',title:'Voyage',desc:'Tourisme, séjours et excursions',cats:[],orgs:['voyage'],page:'index.html#services',browse:'index.html#services',def:'Mes voyages',discover:true},
+ {code:'paiement',ico:'💳',title:'Paiement',desc:'Paiements et reversements',cats:[],orgs:['paiement'],page:'index.html#services',browse:'index.html#services',def:'Paiement',discover:true},
+ {code:'entreprise',ico:'📊',title:'Entreprise',desc:'Gestion des organisations et équipes',cats:[],orgs:['entreprise'],page:'index.html#services',browse:'index.html#services',def:'Mon entreprise',discover:true}
 ];
 let sb=null,user=null,orgs=[],mods=[],busy=false;
 const say=(t,good)=>{const m=$('#dashMsg');if(m){m.textContent=t||'';m.className=good?'good':''}};
