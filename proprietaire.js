@@ -61,13 +61,14 @@ async function refresh(){fail('');
  const pend=(partners.data||[]).filter(x=>x.status==='pending');
  renderOverview(orgs.data||[],prof.count||0,ests.count||0,payments.data||[],pend);await loadWalletAdmin();
  renderServices();renderPartners(partners.data||[]);renderSubscriptions(subReq?.data||[]);
-  const pendingSubs=(subReq?.data||[]).filter(x=>['pending','awaiting_payment','paid'].includes(x.status));
-  if(lastSubPending!==null&&pendingSubs.length>lastSubPending){
-    const msg='Nouvelle demande d’abonnement Pro reçue ('+(pendingSubs.length-lastSubPending)+').';
-    const notice=$('#subNotice');if(notice){notice.hidden=false;notice.textContent='🔔 '+msg}
-    try{if('Notification'in window&&Notification.permission==='granted')new Notification('ZUMUYA GROUP',{body:msg})}catch(e){}
-  }
-  lastSubPending=pendingSubs.length;
+  const pendingSubs=(subReq?.data||[]).filter(x=>['pending','instructions_sent','payment_submitted','awaiting_payment','paid'].includes(x.status));
+  const notice=$('#subNotice');
+  if(notice){notice.hidden=!pendingSubs.length;notice.textContent=pendingSubs.length?'🔔 '+pendingSubs.length+' demande(s) ou paiement(s) Pro nécessitent votre attention. Ouvrez « Abonnements Pro » pour les traiter.':'Aucune demande Pro en attente.';}
+  const center=$('#ownerNotifications');
+  if(center){center.innerHTML=pendingSubs.length?pendingSubs.slice(0,5).map(x=>{const org=x.rg_organizations||{};return '<a class="owner-notif-item" href="#subscriptions"><b>'+esc(org.public_name||org.legal_name||'Établissement')+'</b><span>'+(x.service_type==='hotel'?'Hôtel':'Restaurant')+' · '+(x.status==='payment_submitted'||x.status==='paid'?'Paiement signalé':'Demande Pro à traiter')+'</span><small>'+dt(x.created_at)+'</small></a>'}).join(''):'<p class="muted">Aucune notification en attente.</p>';}
+  const ids=pendingSubs.map(x=>x.id).sort();
+  if(lastSubIds!==null){const fresh=ids.filter(id=>!lastSubIds.includes(id));if(fresh.length){const msg=fresh.length+' nouvelle(s) demande(s) ou preuve(s) de paiement Pro.';try{if('Notification'in window&&Notification.permission==='granted'){const n=new Notification('ZUMUYA GROUP',{body:msg,tag:'zumuya-pro-subscriptions'});n.onclick=()=>{n.close();window.focus();location.hash='#subscriptions'};}}catch(e){}}}
+  lastSubIds=ids;
   renderCountries();renderOrgs(orgs.data||[]);renderPayments(payments.data||[]);renderActivity(records.data||[],orgNames);
  if(!rr)fail('Les données du Service de Restauration ne sont pas lisibles : exécutez supabase-setup.sql dans ce projet Supabase.');
  const b=$('#pBadge');b.hidden=!pend.length;b.textContent=pend.length;$('#live').textContent='● Connecté · '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
