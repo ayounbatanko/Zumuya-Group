@@ -90,12 +90,13 @@ async function submit(e){
       if(error)throw error;
       if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)throw new Error('Un compte existe déjà avec cette adresse e-mail. Connectez-vous.');
       $('#password').value='';$('#passwordConfirm').value='';updateMatch();
-      if(data.session){await showAccount(data.session.user);return}
+      if(data.session){sessionStorage.setItem('zumuya_explicit_session','1');sessionStorage.setItem('zumuya_last_activity',String(Date.now()));await showAccount(data.session.user);return}
       showMsg('Compte créé. Ouvrez le lien de confirmation reçu par e-mail (pensez aux courriers indésirables), puis connectez-vous.','success');
     }else{
       const identity=isEmail?{email}:{phone};
       const {data,error}=await sb.auth.signInWithPassword({...identity,password});
       if(error)throw error;
+      sessionStorage.setItem('zumuya_explicit_session','1');sessionStorage.setItem('zumuya_last_activity',String(Date.now()));
       await showAccount(data.user);
     }
   }catch(err){showMsg(translate(err))}
@@ -305,7 +306,7 @@ document.addEventListener('click',e=>{
 $('#authForm').addEventListener('submit',submit);
 $('#password').addEventListener('input',updateMatch);
 $('#passwordConfirm').addEventListener('input',updateMatch);
-$('#logout').addEventListener('click',async()=>{if(sb)await sb.auth.signOut();showAuth();setMode('in')});
+$('#logout').addEventListener('click',async()=>{sessionStorage.removeItem('zumuya_explicit_session');sessionStorage.removeItem('zumuya_last_activity');if(sb)await sb.auth.signOut();showAuth();setMode('in')});
 $('#moduleRefresh')?.addEventListener('click',()=>window.ZUMAYA_MODULE_MANAGER?.refresh());
 
 (async()=>{
@@ -316,7 +317,7 @@ $('#moduleRefresh')?.addEventListener('click',()=>window.ZUMAYA_MODULE_MANAGER?.
     sb=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);
     sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){$('#auth').hidden=true;$('#account').hidden=true;$('#recovery').hidden=false}});
     const {data:{session}}=await sb.auth.getSession();
-    if(session&&!/type=recovery/.test(location.hash))await showAccount(session.user);
+    if(session&&sessionStorage.getItem('zumuya_explicit_session')==='1'&&!/type=recovery/.test(location.hash))await showAccount(session.user);else if(session){await sb.auth.signOut({scope:'local'});showAuth()}else showAuth();
   }catch(e){showMsg('Le service de connexion n’est pas disponible pour le moment.')}
 })();
 })();
