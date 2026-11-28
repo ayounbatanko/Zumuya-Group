@@ -81,8 +81,8 @@ function supportBox(){var s=document.getElementById('supSlot');if(!s)return;
 function supThread(g){var d=RGDB.get();return (d.chats||[]).filter(function(m){return m.uid==g}).sort(function(a,b){return a.ts-b.ts})}
 function supDraw(){var box=document.getElementById('supMsgs');if(!box)return;var ph=digits((document.getElementById('supPhone')||{}).value);
   if(ph.length<6){box.innerHTML='';return}
-  var l=supThread('g_'+ph);box.innerHTML=l.map(function(m){var me=m.from=='user';return '<div style="max-width:85%;margin:4px 0;padding:8px 12px;border-radius:14px;font-size:14px;'+(me?'margin-left:auto;background:#26417a;color:#fff':'background:#f1f3f9;color:#14213d')+'">'+(me?'':'<b>Support :</b> ')+esc2(m.text).replace(/\n/g,'<br>')+'<div style="font-size:10px;opacity:.7">'+new Date(m.ts).toLocaleString()+'</div></div>'}).join('');box.scrollTop=box.scrollHeight;
-  l.forEach(function(m){if(m.from=='owner'&&!m.read)m.read=true});}
+  var d=RGDB.get(),l=(d.chats||[]).filter(function(m){return m.uid=='g_'+ph}).sort(function(a,b){return a.ts-b.ts});box.innerHTML=l.map(function(m){var me=m.from=='user';return '<div style="max-width:85%;margin:4px 0;padding:8px 12px;border-radius:14px;font-size:14px;'+(me?'margin-left:auto;background:#26417a;color:#fff':'background:#f1f3f9;color:#14213d')+'">'+(me?'':'<b>Support :</b> ')+esc2(m.text).replace(/\n/g,'<br>')+'<div style="font-size:10px;opacity:.7">'+new Date(m.ts).toLocaleString()+'</div></div>'}).join('');box.scrollTop=box.scrollHeight;
+  var changed=false;l.forEach(function(m){if(m.from=='owner'&&!m.read){m.read=true;changed=true}});if(changed)RGDB.save(d);}
 function supOpen(){if(document.getElementById('supOv'))return;
   var d=RGDB.get(),sp=(d.ownerPay&&d.ownerPay.support)||{},wa=digits(sp.wa),tel=digits(sp.tel),links='';
   if(wa)links+='<a href="https://wa.me/'+wa+'" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;padding:11px;border-radius:12px;background:#12a36b;color:#fff;font-weight:800">💬 WhatsApp</a>';
