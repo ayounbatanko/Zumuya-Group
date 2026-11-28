@@ -26,5 +26,5 @@ ZS.money=(v,c)=>{v=+v||0;if(!c||c==='XOF'||c==='XAF')return new Intl.NumberForma
 ZS.fee=(r,d)=>{const kp=+r.kmPrice||0;if(d==null||!(kp>0))return null;const dec=(!r.currency||r.currency==='XOF'||r.currency==='XAF')?0:2;return+(d*kp).toFixed(dec)};
 ZS.locate=()=>new Promise((ok,ko)=>{if(!navigator.geolocation)return ko(Error('nogeo'));navigator.geolocation.getCurrentPosition(p=>ok([p.coords.latitude,p.coords.longitude]),ko,{enableHighAccuracy:true,timeout:15000,maximumAge:60000})});
 ZS.dist=d=>d==null?'':d<1?Math.round(d*1000)+' m':d.toFixed(1)+' km';
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=65').catch(()=>{});
 })();
