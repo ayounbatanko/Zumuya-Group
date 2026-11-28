@@ -10,8 +10,7 @@ const MODS=[
  {code:'agro',ico:'🌱',title:'Agro',desc:'Producteurs, fournisseurs et acheteurs',cats:['agro','agro_trader'],orgs:['agro','agro_trader'],page:'agro.html',browse:'agro.html',def:'Mon activité agricole'},
  {code:'hotel',ico:'🏨',title:'Hôtel',desc:'Chambres et service en chambre',cats:['hotel'],orgs:['hotel'],page:'zrestaurant-restaurant.html?portal=hotel#hotel',browse:'hotel.html',def:'Mon hôtel'},
  {code:'livraison',ico:'🚚',title:'Livraison',desc:'Courses et suivi',cats:['delivery'],orgs:['delivery','delivery_service','logistics'],page:'livraison-entreprise.html',browse:'livraison.html',def:'Mon service de livraison'},
- {code:'prestations',ico:'🛠️',title:'Prestations',desc:'Services et rendez-vous',cats:[],orgs:['services'],page:'index.html#services',browse:'index.html#services',def:'Mes prestations',discover:true}
-,
+ {code:'prestations',ico:'🛠️',title:'Prestations',desc:'Services et rendez-vous',cats:[],orgs:['services'],page:'index.html#services',browse:'index.html#services',def:'Mes prestations',discover:true},
  {code:'transport',ico:'🚕',title:'Transport',desc:'Chauffeurs, trajets et mobilité',cats:[],orgs:['transport'],page:'index.html#services',browse:'index.html#services',def:'Transport',discover:true},
  {code:'evenements',ico:'🎟️',title:'Événements',desc:'Billetterie, réservations et événements',cats:[],orgs:['evenements'],page:'index.html#services',browse:'index.html#services',def:'Mes événements',discover:true},
  {code:'commerce',ico:'🏪',title:'Commerce',desc:'Gestion des boutiques et magasins',cats:[],orgs:['commerce'],page:'index.html#services',browse:'index.html#services',def:'Mon commerce',discover:true},
