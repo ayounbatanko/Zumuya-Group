@@ -26,7 +26,7 @@ nav a{color:#4b4f56}
 main{max-width:1440px;padding:18px 20px}
 .intro{padding:18px 24px;margin-bottom:16px;border-radius:14px;background:linear-gradient(110deg,#155fc0,#3184ed)}
 .intro h1{font-size:clamp(22px,3vw,30px);margin:5px 0}.intro p{font-size:14px}
-.layout{grid-template-columns:245px minmax(360px,680px) 270px;gap:20px;align-items:start}
+.layout{grid-template-columns:245px minmax(0,1fr);gap:20px;align-items:start}
 .panel{border:0;border-radius:12px;box-shadow:0 1px 2px #00000018;padding:16px}
 .side,.right-rail{position:sticky;top:78px}
 .side{text-align:left;padding:16px 12px}
@@ -136,3 +136,7 @@ body{background:var(--z-bg);color:var(--z-ink)}
 header nav .account-return{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1px solid #d5e4f4;border-radius:10px;background:#eaf3ff;color:#145db8;font-weight:800;text-decoration:none;white-space:nowrap}
 header nav .account-return:hover{background:#dcecff}
 @media(max-width:520px){header{padding-left:12px;padding-right:12px}header nav{gap:6px}header nav a{font-size:12px}header nav .account-return{padding:8px 9px}}
+
+/* Interface allégée : un seul menu de navigation, sans raccourcis répétés. */
+.layout{grid-template-columns:245px minmax(0,1fr)}
+@media(max-width:700px){.layout{display:flex;flex-direction:column}}
