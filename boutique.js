@@ -12,7 +12,7 @@ const PST={active:['Publié',''],draft:['Brouillon','warn'],archived:['Archivé'
 let orderCache=new Map(),dlvT=null;
 let sb,user,stores=[],store=null,products=[],categories=[],period=30,stats=null,pstats=null,statProduct='',editing=null,keep={images:[],videos:[]},orderFilter='all',draws=[];
 const notice=$('#notice');
-const say=(el,t)=>{el.textContent=t||''};
+const say=(el,t)=>{el.textContent=t||'';if(el.id==='notice')el.hidden=!t};
 const show=(id,on)=>{$(id).hidden=!on};
 const fobj=f=>Object.fromEntries(new FormData(f).entries());
 
@@ -27,7 +27,7 @@ async function init(){
     if(!user){say(notice,'');notice.hidden=true;show('#gate',true);return}
     await Promise.all([loadCategories(),loadStores()]);
     notice.hidden=true;
-  }catch(e){say(notice,e.message||'Chargement impossible.')}
+  }catch(e){say(notice,e.message||'Chargement impossible.');notice.hidden=false}
 }
 async function loadCategories(){
   const {data}=await sb.from('commerce_categories').select('id,name').eq('is_active',true).order('name');
