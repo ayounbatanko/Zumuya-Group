@@ -1,0 +1,40 @@
+/* ZUMUYA GROUP — couche de finition visuelle commune, sans modifier les comportements métier. */
+:root{
+  --zg-navy:#102b45;
+  --zg-gold:#e4ad4c;
+  --zg-ink:#172b3c;
+  --zg-muted:#647486;
+  --zg-line:#e2e9ef;
+  --zg-surface:#fff;
+  --zg-bg:#f4f7f9;
+}
+html{scroll-behavior:smooth}
+body{ text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; }
+button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
+button,a{ transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease; }
+button:not(:disabled){cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid #e4ad4caa;outline-offset:3px;
+}
+:where(.panel,.card,.stat,.kpi,.pcard,.item,.module-config-card,.personal-stats,.account-social-posts){
+  box-shadow:0 8px 24px rgba(16,43,69,.055);
+}
+:where(.panel,.card,.stat,.kpi,.pcard,.item,.module-config-card){
+  border-color:var(--zg-line);
+}
+:where(button,.btn,[role="button"]):not(:disabled):active{transform:translateY(1px)}
+:where(input,select,textarea){max-width:100%}
+:where(table){border-collapse:collapse}
+:where(th){font-weight:800}
+:where(td,th){vertical-align:middle}
+:where(img,video){max-width:100%}
+:where(.topbar,.bar,header){isolation:isolate}
+@media(max-width:640px){
+  :where(.panel,.card,.personal-stats){border-radius:14px}
+  :where(input,select,textarea){font-size:16px}
+  :where(button,.btn){min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
