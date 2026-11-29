@@ -1,0 +1,66 @@
+/* ZUMUYA GROUP — refonte visuelle de l'accueil inspirée de la maquette mobile. */
+:root{--home-navy:#0b2038;--home-navy2:#123653;--home-gold:#e7b653;--home-cream:#f5f7fa}
+body{background:var(--home-cream)}
+.topbar{background:linear-gradient(110deg,#091d33,#123653);border-bottom:1px solid #d4a64b55;color:#fff;box-shadow:0 8px 26px #071a2b22}
+.topbar .brand{color:#fff}.topbar .brand b{color:var(--home-gold)}.topbar .brand small{color:#c3d1df}
+.topbar nav{color:#e4edf5}.topbar nav a:hover{color:#f3ca78}
+.topbar nav .nav-login{border-color:#e7b65388;color:#fff}
+.topbar nav .nav-signup{background:var(--home-gold);color:#10263c!important}
+.topbar .menu{background:var(--home-gold);color:#10263c}
+.hero{min-height:460px;padding-top:58px;padding-bottom:58px;background:radial-gradient(ellipse at 78% 42%,#1d5868 0%,#123c58 36%,#0b2038 78%)}
+.hero h1{font-size:clamp(38px,4.7vw,60px)}
+.hero h1 em{color:#f1c875}
+.hero .btn-gold{background:linear-gradient(135deg,#f2cf83,#dba744);color:#142a40}
+.hero-proof{color:#d3dfeb}
+.trust-strip{background:#102b45;color:#b8c8d7;border-block:1px solid #d6aa5555}
+.trust-strip b{color:#f0c879}
+.section{padding-top:72px;padding-bottom:72px}
+.services-section{background:linear-gradient(180deg,#f5f7fa,#edf2f6)}
+.services-section .section-heading{align-items:center}
+.services-section .section h2,.services-section h2{color:#102b45}
+.filters{gap:9px}
+.filters button{background:#fff;border-color:#d9e1e9;color:#38516a;padding:9px 15px}
+.filters button.active,.filters button:hover{background:#102b45;border-color:#102b45;color:#f3ca78}
+.module-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.module{position:relative;min-height:205px;padding:19px;border-radius:18px;border:1px solid #dfe6ed;background:linear-gradient(155deg,#fff,#f9fbfd);box-shadow:0 9px 26px #102b450b}
+.module:before{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#e7b653,#46b9ad)}
+.module:hover{transform:translateY(-3px);border-color:#d9b86f;box-shadow:0 16px 34px #102b4518}
+.module-icon{width:48px;height:48px;border-radius:15px;background:#f7f0df;color:#102b45}
+.module-code{color:#a17a32}
+.module h3{font-size:16px;margin-top:13px}
+.module-bottom{align-items:center}
+.module-tag{background:#edf2f6;color:#4c6377}
+.module-state.live{color:#16805d}
+.module button{color:#9a6c20}
+#catalogue-public{background:#fff}
+#catalogue-public .pc-rest{border-radius:18px}
+.how{background:#edf2f6}
+.steps li{border-radius:17px;box-shadow:0 8px 22px #102b4509}
+.steps li:before{background:linear-gradient(135deg,#102b45,#1a5367);color:#f3ca78}
+.roadmap{background:#fff}
+.road-card{border-radius:17px}
+footer{background:#0b2038;border-color:#29445d;color:#fff}
+footer p,footer>div a{color:#c0cfdb}
+@media(max-width:1000px){.module-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ .topbar nav{background:#0d2943;border-color:#31516b}
+ .topbar nav a{color:#e8eff6}
+ .topbar nav .nav-login{border-color:#d5b36e}
+ .hero{padding:46px 21px 25px;min-height:0}
+ .hero h1{font-size:39px}
+ .hero-visual.tech{height:315px}
+ .hero-proof{gap:10px}
+ .section{padding:52px 18px}
+ .module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .module{min-height:200px;padding:15px 13px;border-radius:15px}
+ .module h3{font-size:14px}
+ .module p{font-size:11px}
+ .module-bottom{align-items:flex-start;flex-direction:column}
+ .module button{padding:7px 0}
+ .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px;scrollbar-width:none}
+ .filters::-webkit-scrollbar{display:none}
+ .filters button{flex:0 0 auto}
+ .trust-strip{padding:15px 12px}
+}
+@media(max-width:380px){.module-grid{grid-template-columns:1fr}.module{min-height:0}.module-bottom{flex-direction:row;align-items:center}}
+@media(prefers-reduced-motion:reduce){.module,.module:hover{transform:none}}
