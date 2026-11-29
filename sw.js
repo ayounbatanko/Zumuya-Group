@@ -1,9 +1,9 @@
 /* ZUMUYA GROUP — service worker commun au portail et aux pôles métier.
    Précharge uniquement les pages et dépendances natives ZUMUYA.
    Réseau d'abord, cache en secours hors ligne. */
-const CACHE='zumuya-v66-20261129';;;;;;;
+const CACHE='zumuya-v67-20261129';;;;;;;
 const FILES=[
- './index.html','./z-polish.css','./reseau-social.html','./reseau-social.css','./reseau-social.js','./compte.html','./compte.css','./compte.js','./config.js','./zguard.js','./zsession.js',
+ './index.html','./z-polish.css','./z-home-redesign.css','./reseau-social.html','./reseau-social.css','./reseau-social.js','./compte.html','./compte.css','./compte.js','./config.js','./zguard.js','./zsession.js',
  './dashboard.css','./dashboard.js','./module-manager.js','./modules.js','./parametres.html','./parametres.js',
  './proprietaire.html','./proprietaire.css','./proprietaire.js',
  './client-espace.html','./client-espace.js','./mes-commandes.html','./historique.html','./portefeuille.html','./catalogues.html','./catalogue.js',
